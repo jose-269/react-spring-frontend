@@ -1,0 +1,15 @@
+{
+    "name": "Vite React Dev Container",
+    "image": "node:20-alpine",  // Usamos la imagen oficial de Node.js con Alpine
+    "settings": {
+      "terminal.integrated.shell.linux": "/bin/sh"
+    },
+    "extensions": [
+      "dbaeumer.vscode-eslint",  // Extensión para ESLint
+      "esbenp.prettier-vscode",   // Extensión para Prettier
+      "msjsdiag.vscode-react-native"  // Extensión para React Native (opcional)
+    ],
+    "postCreateCommand": "npm install",  // Instalar dependencias automáticamente al iniciar el contenedor
+    "forwardPorts": [5173],  // Exponemos el puerto donde Vite corre por defecto
+    "remoteUser": "node"  // Usamos el usuario predeterminado en la imagen Node.js
+  }
