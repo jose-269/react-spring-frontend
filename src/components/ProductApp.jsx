@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { listProduct } from "../services/ProductDService";
+import { create, findAll, remove, update } from "../services/ProductDService";
 import { ProductGrid } from "./ProductGrid";
 import PropTypes from "prop-types"
 import { ProductForm } from "./ProductForm";
@@ -16,31 +16,39 @@ export const ProductApp = ({title}) => {
         price:''
     })
 
+    const getProducts = async() => {
+        const result = await findAll();
+        setProducts(result.data._embedded.products);
+    }
+
     useEffect(() => {
-        const result = listProduct();
-        setProducts(result);
+        getProducts();
     }, []);
 
 
-    const handlerAddProduct = (product) => {
-        console.log(product);
+    const handlerAddProduct = async(product) => {
+        // console.log(product);
         if (product.id > 0) {
+            const response = await update(product);
+            // console.log(response)
             setProducts(products.map(prod => {
                 
-                if(prod.id == product.id) {
-                    return { ...product}
+                if(prod.id == response.data.id) {
+                    return { ...response.data}
                 }
                 return prod;
             }));
             
         } else {
-        setProducts([...products, {...product, id: new Date().getTime()}]);
+            const response = await create(product);
+
+        setProducts([...products, {...response.data}]);
 
         }
     }
 
-    const handlerRemoveProduct = (id) => {
-        console.log(id);
+    const handlerRemoveProduct = async (id) => {
+        await remove(id);
         setProducts(products.filter(product => product.id != id));
     }
 
